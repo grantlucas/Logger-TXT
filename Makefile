@@ -5,6 +5,7 @@ DATE := $(shell date +%d/%m/%Y)
 LDFLAGS := -ldflags "-X github.com/grantlucas/Logger-TXT/internal/cmd.version=$(VERSION) -X github.com/grantlucas/Logger-TXT/internal/cmd.date=$(DATE)"
 COVERAGE_FILE := coverage.out
 COVERAGE_THRESHOLD := 100
+GOLANGCI_LINT_VERSION := v2.15.0
 
 .PHONY: build test lint clean install coverage vet
 
@@ -18,7 +19,7 @@ vet:
 	go vet ./...
 
 lint: vet
-	go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest run
+	go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION) run
 
 coverage:
 	go test -coverprofile=$(COVERAGE_FILE) -covermode=atomic ./internal/...
